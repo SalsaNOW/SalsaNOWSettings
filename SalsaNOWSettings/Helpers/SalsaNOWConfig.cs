@@ -33,6 +33,12 @@ public sealed class SalsaNOWConfigData
     public bool? SteamSilentLaunch { get; set; }
     public bool? SteamInput { get; set; }
     public bool? SalsaSteam { get; set; }
+    public bool? JumpIntoAction { get; set; }
+    public string? JumpIntoActionKind { get; set; }
+    public string? JumpIntoActionPath { get; set; }
+    public string? JumpIntoActionSteamId { get; set; }
+    public string? JumpIntoActionSteamName { get; set; }
+    public string? JumpIntoActionSteamRun { get; set; }
     public bool? BingWallpaper { get; set; }
 }
 

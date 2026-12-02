@@ -9,6 +9,18 @@
     mc:Ignorable="d"
     SizeChanged="Page_SizeChanged">
 
+    <Page.Resources>
+        <DataTemplate x:Key="SteamGameTemplate">
+            <StackPanel Padding="2,6" Spacing="1">
+                <TextBlock FontSize="14" Text="{Binding Name}" />
+                <TextBlock
+                    FontSize="12"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="{Binding RunUrl}" />
+            </StackPanel>
+        </DataTemplate>
+    </Page.Resources>
+
     <ScrollViewer HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel
             x:Name="ContentColumn"
@@ -89,6 +101,67 @@
                                 Toggled="SalsaSteamSwitch_Toggled" />
                         </controls:SettingsCard.ActionContent>
                     </controls:SettingsCard>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="8">
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="Jump into action" />
+                <TextBlock
+                    FontSize="12"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="SalsaNOW starts this after it finishes setting up" />
+            </StackPanel>
+
+            <Border Style="{StaticResource SettingsChromeStyle}">
+                <StackPanel>
+                    <controls:SettingsCard
+                        Description="Start this after SalsaNOW finishes setting up"
+                        Header="Jump into action"
+                        IconGlyph="&#xE768;"
+                        IsClickEnabled="False"
+                        ShowChevron="False">
+                        <controls:SettingsCard.ActionContent>
+                            <ToggleSwitch
+                                x:Name="JumpIntoActionSwitch"
+                                MinWidth="0"
+                                OffContent="Off"
+                                OnContent="On"
+                                PointerPressed="JumpIntoActionSwitch_PointerPressed"
+                                PreviewKeyDown="JumpIntoActionSwitch_PreviewKeyDown"
+                                Toggled="JumpIntoActionSwitch_Toggled" />
+                        </controls:SettingsCard.ActionContent>
+                    </controls:SettingsCard>
+                    <controls:SettingsCard
+                        Description="A program, or a Steam game through steam://run"
+                        Header="Launch"
+                        IconGlyph="&#xE7FC;"
+                        IsClickEnabled="False"
+                        ShowChevron="False">
+                        <controls:SettingsCard.ActionContent>
+                            <ComboBox
+                                x:Name="JumpIntoActionKindBox"
+                                MinWidth="148"
+                                SelectionChanged="JumpIntoActionKindBox_SelectionChanged">
+                                <ComboBoxItem Content="Program" Tag="exe" />
+                                <ComboBoxItem Content="Steam game" Tag="steam" />
+                            </ComboBox>
+                        </controls:SettingsCard.ActionContent>
+                    </controls:SettingsCard>
+                    <controls:SettingsCard
+                        x:Name="JumpIntoActionPathCard"
+                        Click="JumpIntoActionPath_Click"
+                        Description="Choose an .exe, .lnk, or .url"
+                        Header="Program"
+                        IconGlyph="&#xE8E5;"
+                        ShowDivider="False" />
+                    <controls:SettingsCard
+                        x:Name="JumpIntoActionSteamCard"
+                        Click="JumpIntoActionSteam_Click"
+                        Description="Search Steam for a game"
+                        Header="Steam game"
+                        IconGlyph="&#xE7FC;"
+                        ShowDivider="False"
+                        Visibility="Collapsed" />
                 </StackPanel>
             </Border>
 
