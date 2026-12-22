@@ -9,7 +9,7 @@ Windows Settings (`ms-settings:`) is not available in this environment, so this 
 - Windows 10/11
 - Visual Studio 2022+ with the WinUI / Windows App SDK workload
 - .NET 8 and Windows App SDK 2.4
-- Unpackaged project (`WindowsPackageType=None`) — open `SalsaNOWSettings.sln` and press F5
+- Unpackaged project (`WindowsPackageType=None`) — open `SalsaNOWSettings.slnx` and press F5
 
 Target framework: `net8.0-windows10.0.19041.0`
 
@@ -29,7 +29,7 @@ A chosen wallpaper is also copied to `I:\Apps\SalsaNOW\DesktopWallpaper` as `wal
 
 **Home** — device info and shortcuts into the pages you actually use.
 
-**Background** — inbox wallpapers, browse for a photo, or Bing wallpaper of the day. Turning Bing on downloads today’s photo and applies it immediately.
+**Background** — built-in wallpapers, browse for a photo, or Bing wallpaper of the day. Turning Bing on downloads today’s photo and applies it immediately.
 
 **Colors** — light / dark / custom, transparency, and accent color.
 
@@ -37,15 +37,16 @@ A chosen wallpaper is also copied to `I:\Apps\SalsaNOW\DesktopWallpaper` as `wal
 
 **Default apps** — pick an `.exe` for common file types (archives, text, photos, video, music) and a default browser. Associations are applied with SetUserFTA.
 
-**Startup** — Steam silent launch, plus an optional `StartupBatch.bat` that SalsaNOW runs when a session begins.
+**Startup** — Steam silent launch, Steam Input, 64-bit Steam (SalsaSteam), an optional **Jump into action** target (a program or Steam game started after setup), and an optional `StartupBatch.bat` that SalsaNOW runs when a session begins.
 
 **Storage / About** — `I:` usage, largest items, and machine details.
 
 ## SalsaNOW
 
-SalsaNOW reads the same JSON before Steam and the desktop come up:
+SalsaNOW reads the same JSON when a session starts:
 
-- `steamSilentLaunch` starts Steam with `-silent`
+- `steamSilentLaunch` starts Steam with `-silent`, `steamInput` lets Steam handle controller input, and `salsaSteam` uses 64-bit SalsaSteam by default
+- `jumpIntoAction` starts the saved program or Steam game after setup finishes
 - `bingWallpaper` fetches today’s Bing photo
 - colors, taskbar, TranslucentTB, and file associations are applied from the file
 - if no custom wallpaper is staged, SalsaNOW downloads and applies the default wallpaper

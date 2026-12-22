@@ -10,7 +10,7 @@ namespace SalsaNOWSettings.Helpers;
 
 public sealed class SalsaNOWConfigData
 {
-    public string SetUserFta { get; set; } = WindowsDefaultApps.SetUserFtaPreferredPath;
+    public string SetUserFta { get; set; } = WindowsDefaultApps.SetUserFtaPath;
     public string DefaultBrowser { get; set; } = string.Empty;
     public List<DefaultAppMapping> Associations { get; set; } = [];
     public string? ColorMode { get; set; }
