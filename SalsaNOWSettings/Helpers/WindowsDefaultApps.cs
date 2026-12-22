@@ -17,19 +17,13 @@ public static class WindowsDefaultApps
 {
     public const string FolderPath = SalsaNOWConfig.FolderPath;
     public const string ConfigPath = SalsaNOWConfig.FilePath;
-    public const string SetUserFtaPreferredPath = @"I:\Apps\SalsaNOW\SilentApps\SetUserFTA.exe";
-    public const string SetUserFtaFallbackPath = @"I:\Apps\SalsaNOW\SiletnApps\SetUserFTA.exe";
+    public const string SetUserFtaPath = @"I:\Apps\SalsaNOW\SilentApps\SetUserFTA.exe";
 
     private static readonly string[] CommonProtocols =
     [
         "http", "https", "mailto", "ftp", "ftps", "steam", "discord",
         "spotify", "tg", "calculator", "ms-settings", "microsoft-edge"
     ];
-
-    public static string SetUserFtaPath =>
-        File.Exists(SetUserFtaPreferredPath) ? SetUserFtaPreferredPath
-        : File.Exists(SetUserFtaFallbackPath) ? SetUserFtaFallbackPath
-        : SetUserFtaPreferredPath;
 
     public static string PreferredAppFolder =>
         Directory.Exists(@"I:\Apps") ? @"I:\Apps"

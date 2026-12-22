@@ -11,7 +11,7 @@
   <Identity
     Name="19b34d29-788f-4f4c-8a11-5d2e150a8ed6"
     Publisher="CN=Hasunu Miku"
-    Version="1.0.0.0" />
+    Version="1.0.2.0" />
 
   <mp:PhoneIdentity PhoneProductId="19b34d29-788f-4f4c-8a11-5d2e150a8ed6" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 

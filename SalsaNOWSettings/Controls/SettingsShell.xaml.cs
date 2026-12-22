@@ -120,7 +120,6 @@ public sealed partial class SettingsShell : UserControl
         var pageType = tag switch
         {
             "home" => typeof(HomePage),
-            "controls" => typeof(ControlsPage),
             "background" => typeof(BackgroundPage),
             "colors" => typeof(ColorsPage),
             "taskbar" => typeof(TaskbarPage),
